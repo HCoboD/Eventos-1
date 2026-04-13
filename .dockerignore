@@ -1,0 +1,12 @@
+﻿.venv/
+.idea/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+.git/
+.env
+
+# Si usas SQLite, normalmente NO quieres versionar el db dentro de la imagen
+db.sqlite3
+*.sqlite3
