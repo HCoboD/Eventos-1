@@ -1,0 +1,24 @@
+@startuml
+title Bridge - Renderizado de eventos
+
+class EventRenderer {
+  +render_event_list(eventos): Any
+}
+
+class JsonEventRenderer {
+  +render_event_list(eventos): list[dict]
+}
+
+class CsvEventRenderer {
+  +render_event_list(eventos): str
+}
+
+class EventView {
+  +renderer: EventRenderer
+  +present_event_list(eventos): Any
+}
+
+EventRenderer <|-- JsonEventRenderer
+EventRenderer <|-- CsvEventRenderer
+EventView o--> EventRenderer : usa
+@enduml

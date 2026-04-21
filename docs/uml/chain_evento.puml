@@ -1,0 +1,24 @@
+@startuml
+title Chain - Validación de evento
+
+class Validator {
+  +next: Validator?
+  +set_next(next_validator): Validator
+  +validate(draft, cfg): void
+  #_validate(draft, cfg): void
+}
+
+class FechaValidator
+class CapacidadValidator
+class PresupuestoValidator
+class DisponibilidadServiciosValidator
+class ServiciosValidator
+
+Validator <|-- FechaValidator
+Validator <|-- CapacidadValidator
+Validator <|-- PresupuestoValidator
+Validator <|-- DisponibilidadServiciosValidator
+Validator <|-- ServiciosValidator
+
+Validator o--> Validator : next
+@enduml

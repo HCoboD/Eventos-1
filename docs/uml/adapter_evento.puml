@@ -1,0 +1,54 @@
+@startuml
+title Adapter - Servicios externos a objetos internos
+
+class ExternalCateringAPI {
+  +get_price(people): dict
+}
+
+class ExternalStreamingService {
+  +start_stream(title): dict
+}
+
+class ExternalPaymentGateway {
+  +pay(amount_eur): dict
+}
+
+class CateringQuote {
+  +total_eur: float
+}
+
+class StreamingInfo {
+  +url: str
+}
+
+class CateringAdapter {
+  -api: ExternalCateringAPI
+  +quote(people): CateringQuote
+}
+
+class StreamingAdapter {
+  -service: ExternalStreamingService
+  +create_stream(title): StreamingInfo
+}
+
+class PaymentAdapter {
+  -gateway: ExternalPaymentGateway
+  +charge(amount_eur): bool
+}
+
+class EventoService {
+  +crear_desde_draft(...)
+  -_run_external_integrations(...)
+}
+
+CateringAdapter --> ExternalCateringAPI
+StreamingAdapter --> ExternalStreamingService
+PaymentAdapter --> ExternalPaymentGateway
+
+CateringAdapter --> CateringQuote
+StreamingAdapter --> StreamingInfo
+
+EventoService ..> CateringAdapter : usa
+EventoService ..> StreamingAdapter : usa
+EventoService ..> PaymentAdapter : usa
+@enduml

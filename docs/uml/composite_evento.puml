@@ -1,0 +1,28 @@
+@startuml
+title Composite - Paquetes de servicios
+
+class ServiceComponent {
+  +service_ids(): list[int]
+  +describe(): str
+}
+
+class SingleService {
+  +id: int
+  +name: str
+  +service_ids(): list[int]
+  +describe(): str
+}
+
+class ServicePackage {
+  +name: str
+  +children: list[ServiceComponent]
+  +add(component): void
+  +extend(components): void
+  +service_ids(): list[int]
+  +describe(): str
+}
+
+ServiceComponent <|-- SingleService
+ServiceComponent <|-- ServicePackage
+ServicePackage o--> ServiceComponent : children
+@enduml
